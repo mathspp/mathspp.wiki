@@ -1,3 +1,5 @@
+# Implementation
+
 To implement light and dark themes in my website I needed to do a couple of things:
 
 1. add CSS variables for both themes in my `custom.css` stylesheet;
@@ -8,3 +10,8 @@ To implement light and dark themes in my website I needed to do a couple of thin
 
 When we click the button, the JS code in `theme_switcher.js` runs, flips the `data-theme` variable, and saves it to the local storage.
 When the value of `data-theme` flips, the variables that apply from the CSS swap and the theme changes.
+
+# Theme-specific content
+
+To create theme-specific content, use the CSS classes `.light-theme-only` and `.dark-theme-only`.
+In my file `custom.css`, these classes set `display: none` on the objects they're applied to.
