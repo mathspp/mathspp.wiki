@@ -1,5 +1,3 @@
-# MyQuark theme modifications
-
 A changelog of some of the changes I made to the Quark theme.
 
 ## Images in `text.md` modular pages
