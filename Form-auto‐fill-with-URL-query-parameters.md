@@ -1,5 +1,3 @@
-# Form auto-fill with URL query parameters
-
 I can link to a page with a form and it will auto-fill the form based on query parameters passed to the URL.
 For example, adding `?name=Rodrigo` to the URL will find a form input for the name and pre-fill it with the value “Rodrigo”.
 
