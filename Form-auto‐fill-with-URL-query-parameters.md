@@ -22,4 +22,5 @@ This was added as a standalone script `auto_fill_form.js` in my theme `js` folde
 This also works for dropdown lists, but in that case the query parameter value must be set to the HTML option value, not the readable string that is shown to the user.
 E.g., in the testimonials form, instead of `?object=lightning%20` I would need to link to `?object=conference-lt` to provide a testimonial for a lightning talk.
 
-This does not work if the URL also contains an anchor because, in that case, the value `window.location.search` will be empty.
+This does not seem to work if the URL also contains an anchor.
+Some initial debugging seemed to suggest that, in that case, `window.location.search` was empty.
