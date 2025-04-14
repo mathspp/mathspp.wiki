@@ -17,7 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ```
 
-This was added as a standalone script `auto_fill_form.js` in my theme `js` folder and [I modified the `form` template in the plugin forms to include this script](https://github.com/mathspp/mathspp/blob/14c49dfa85e7a45c78f3ba542833a62a8490781a/plugins/form/templates/form.html.twig#L3-L6).
+This was added as a standalone script `auto_fill_form.js` in my theme `js` folder and [I modified the template `forms/default/form.html.twig` in the plugin `form` to include this script](https://github.com/mathspp/mathspp/blob/8c9cf2c4ec286790710b85352677243d549385a5/plugins/form/templates/forms/default/form.html.twig#L41).
 
 This also works for dropdown lists, but in that case the query parameter value must be set to the HTML option value, not the readable string that is shown to the user.
 E.g., in the testimonials form, instead of `?object=lightning%20` I would need to link to `?object=conference-lt` to provide a testimonial for a lightning talk.
+
+This does not work if the URL also contains an anchor because, in that case, the value `window.location.search` will be empty.
