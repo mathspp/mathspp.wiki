@@ -1,5 +1,45 @@
 How I manage testimonials on my blog.
 
+
+## Testimonial templates
+
+To render testimonials on my website I'm using a couple of different templates:
+
+ - `partials/review-card.html.twig` – renders a single testimonial as a card with info from the page header
+ - `testimonials-wall.html.twig` – renders a wall of testimonials with a masonry layout
+ - `modular/filtered-testimonial-wall.html.twig` – like `testimonials-wall`, but for modular pages and with an optional filter
+
+### Review card metadata
+
+A review is a file `default.md` with the metadata `taxonomy/category` set to `review`.
+To allow for proper rendering, the header contains:
+
+ - `name` – the name of the reviewer
+ - `company_and_title` – where the reviewer is from (optional)
+ - `social` – link to a social profile of the reviewer (optional)
+ - `link` – link to the review if imported from another website (e.g., social media) (optional)
+
+Additionally, pages may contain the following metadata:
+
+ - `date` – the date of the review for bookkeeping purposes
+ - `taxonomy/review-tag` – a list of tags to categorise the review (the form dropdown assigns one based on the value picked); see [testimonial tags](#testimonial-tags) below
+ - `published` – whether the review is visible or not
+
+The folder that contains the review may also contain a profile picture that the user can upload.
+When the user doesn't upload one, use the `truchet` CLI to generate a random image.
+
+### Testimonial wall
+
+The template `testimonials-wall.html.twig` works by traversing all the folders in `testimonials` and rendering them with the `review-card.html.twig` template.
+
+### Modular testimonial wall
+
+The template `modular/filtered-testimonial-wall.html.twig` can be used to insert a testimonial wall in a modular page.
+This template accepts an optional header `review-tags` which is a list of tags.
+If set, the testimonial wall only shows reviews whose tags have a non-empty intersection with the list of tags specified.
+If not set, the testimonial wall will show all reviews.
+
+
 ## Testimonial tags
 
 Testimonials have `review-tag` tags that I use to organise and filter testimonials in different places.
