@@ -40,6 +40,13 @@ If set, the testimonial wall only shows reviews whose tags have a non-empty inte
 If not set, the testimonial wall will show all reviews.
 
 
+## Testimonial form
+
+The testimonial form uses a custom action to trigger a custom plugin that takes the form data and writes the data to the directory `testimonials` under a page with `published: false` so that I can manually review it.
+The plugin uses some PHP code to do the templating and to move the data around and it also filters empty testimonials.
+The form submission also triggers an email confirmation, so that both the submitter and I get notified when a testimonial is written.
+
+
 ## Testimonial tags
 
 Testimonials have `review-tag` tags that I use to organise and filter testimonials in different places.
