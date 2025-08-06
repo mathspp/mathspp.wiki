@@ -56,12 +56,13 @@ Tags in use:
 
  - favourite
  - book
- - book-pydonts
- - book-comprehending-comprehensions
- - book-nnfwp
+   - book-pydonts
+   - book-comprehending-comprehensions
+   - book-nnfwp
+   - book-python-drops
  - newsletter
- - newsletter-insider
- - newsletter-drops
+   - newsletter-insider
+   - newsletter-drops
  - pedagogy
  - course (for courses, webinars, tutorials, etc)
  - problem-solving-bootcamp
