@@ -8,6 +8,7 @@ To render testimonials on my website I'm using a couple of different templates:
  - `partials/review-card.html.twig` – renders a single testimonial as a card with info from the page header
  - `testimonials-wall.html.twig` – renders a wall of testimonials with a masonry layout
  - `modular/filtered-testimonial-wall.html.twig` – like `testimonials-wall`, but for modular pages and with an optional filter
+ - `testimonials-api.json.twig` – used for the JSON API
 
 ### Review card metadata
 
@@ -38,6 +39,14 @@ The template `modular/filtered-testimonial-wall.html.twig` can be used to insert
 This template accepts an optional header `review-tags` which is a list of tags.
 If set, the testimonial wall only shows reviews whose tags have a non-empty intersection with the list of tags specified.
 If not set, the testimonial wall will show all reviews.
+
+
+## Testimonial JSON endpoint
+
+The template `testimonials-api.json.twig` is used in the page `/api/testimonials` to provide a JSON endpoint to fetch testimonials.
+From the URL query parameters `limit`, `offset`, and `review-tags` (comma-separated list of tags to filter by), the template renders (as HTML) a number of templates that match the given filter and returns them as a JSON payload.
+
+In turn, the template `modular/filtered-testimonial-wall.html.twig` uses a JavaScript script that fetches data from the API, adds them to the wall by using the bricklayer API, and then uses a short animation to make the new testimonials show up on the page.
 
 
 ## Testimonial form
