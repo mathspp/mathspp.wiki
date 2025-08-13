@@ -46,7 +46,7 @@ If not set, the testimonial wall will show all reviews.
 The template `testimonials-api.json.twig` is used in the page `/api/testimonials` to provide a JSON endpoint to fetch testimonials.
 From the URL query parameters `limit`, `offset`, and `review-tags` (comma-separated list of tags to filter by), the template renders (as HTML) a number of templates that match the given filter and returns them as a JSON payload.
 
-In turn, the template `modular/filtered-testimonial-wall.html.twig` uses a JavaScript script that fetches data from the API, adds them to the wall by using the bricklayer API, and then uses a short animation to make the new testimonials show up on the page.
+In turn, the template `modular/filtered-testimonial-wall.html.twig` uses a JavaScript script (`/themes/myquark/js/testimonial-loader.js`) that fetches data from the API, adds them to the wall by using the bricklayer API, and then uses a short animation to make the new testimonials show up on the page.
 
 
 ## Testimonial form
