@@ -74,6 +74,7 @@ Tags in use:
    - newsletter-drops
  - pedagogy
  - course (for courses, webinars, tutorials, etc)
+   - intermediate-python-course
  - problem-solving-bootcamp
  - blog
  - talk
