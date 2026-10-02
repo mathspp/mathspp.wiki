@@ -1,4 +1,6 @@
-How I manage testimonials on my blog.
+# Testimonials
+
+Testimonials are a cross-cutting feature involving content pages, forms, a custom writer plugin, MyQuark templates, Bricklayer, browser-side pagination, email, uploads, and a JSON endpoint.
 
 
 ## Testimonial templates
@@ -19,6 +21,7 @@ To allow for proper rendering, the header contains:
  - `company_and_title` – where the reviewer is from (optional)
  - `social` – link to a social profile of the reviewer (optional)
  - `link` – link to the review if imported from another website (e.g., social media) (optional)
+ - `star_rating` – optional rating from 0 to 5 in half-star increments; invalid values are not rendered
 
 Additionally, pages may contain the following metadata:
 
@@ -52,7 +55,7 @@ In turn, the template `modular/filtered-testimonial-wall.html.twig` uses a JavaS
 ## Testimonial form
 
 The testimonial form uses a custom action to trigger a custom plugin that takes the form data and writes the data to the directory `testimonials` under a page with `published: false` so that I can manually review it.
-The plugin uses some PHP code to do the templating and to move the data around and it also filters empty testimonials.
+The `review-saver` plugin renders `themes/myquark/templates/forms/review.md.twig`, creates `user/pages/testimonials/<YYYYMMDD-HHMM>-<name>/default.md`, moves uploaded headshots from the Form upload area, and filters empty testimonials. The generated template sets `published: false` for manual review.
 The form submission also triggers an email confirmation, so that both the submitter and I get notified when a testimonial is written.
 
 
@@ -81,3 +84,13 @@ Tags in use:
  - other
  - tips (for the tips I share on social media and similar things)
  - conference
+
+## Grav 2 migration checks
+
+- Restore write permissions for `pages/testimonials` and the form upload destination (`user/data/testimonial`).
+- Retest Form upload values, Twig template lookup, filesystem writes/moves, cache discovery of the new page, both notification emails, and the confirmation redirect.
+- Test API `limit`, `offset`, and comma-separated `review-tags`, including malformed and empty values.
+- Test Bricklayer layout and the load-more script, whose API URL is currently hard-coded as `https://mathspp.com/api/testimonials.json`.
+- Preserve unpublished moderation, profile-image fallback, half-star rendering, external links, and all existing `review-tag` spellings.
+
+See [Custom plugins](Custom-plugins) and [Content models and special features](Content-models-and-special-features) for the broader migration boundary.

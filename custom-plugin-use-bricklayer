@@ -1,0 +1,13 @@
+# Custom plugin: use-bricklayer
+
+This basic plugin can be activated on a page-by-page basis when the Bricklayer assets are required.
+This is useful in modular pages that want to use bricklayer because bricklayer needs to be included at the right time and in the right place, otherwise Grav caching will make sure you don't get bricklayer.
+
+If a modular page has a section that requires bricklayer, activate the plugin in the “main” modular page with
+
+```yaml
+use-bricklayer:
+    active: true
+```
+
+The current plugin waits for `onPageInitialized`, merges page-level plugin configuration, and only then registers `onTwigSiteVariables`. It loads `theme://css/bricklayer.css`, `theme://js/scopedQuerySelectorShim.min.js`, and `theme://js/bricklayer.min.js`. Event timing and cached modular pages must be retested in Grav 2. See [Custom plugins](Custom-plugins) for the complete plugin inventory.

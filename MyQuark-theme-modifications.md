@@ -1,8 +1,16 @@
-A changelog of some of the changes I made to the Quark theme.
+# MyQuark theme modifications
 
-## Images in `text.md` modular pages
+This older topic page is retained for incoming wiki links. The comprehensive theme inventory and Grav 2 porting guide is now [MyQuark custom theme](MyQuark-custom-theme).
 
-By default, Quark picks the first image in the modular page folder as the image to display on the side.
-I [modified the template](https://github.com/mathspp/mathspp/blob/e4091dcd91bda22fdf08dd0885e281e069b178ff/themes/myquark/templates/modular/text.html.twig#L2-L6) so that the image can be specified as a `user://...` URL in the page header as the `image: ...` header.
+## Explicit images in `text.md` modular pages
 
-[Example usage](https://github.com/mathspp/mathspp/blob/5577a5d79846433b9bbe5a6f0dfd7aeb6f7f64c4/pages/05.training/advanced-iteration/_08.instructor-info/text.md?plain=1#L1-L3).
+Quark normally selects the first image in a modular page folder. MyQuark's `templates/modular/text.html.twig` first checks `page.header.image` and resolves that name from page media, falling back to the first image. Preserve this behavior when rebasing the override onto Grav 2 Quark.
+
+Example:
+
+```yaml
+image: portrait.webp
+image_align: right
+```
+
+The value is a page-media key in the current template, not an arbitrary `user://` stream URL. Test any historical pages that used stream URLs before relying on that older convention.

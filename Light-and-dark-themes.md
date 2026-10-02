@@ -1,17 +1,11 @@
-# Implementation
+# Light and dark themes
 
-To implement light and dark themes in my website I needed to do a couple of things:
+MyQuark implements themes with CSS custom properties and a `data-theme` attribute on `<html>`.
 
-1. add CSS variables for both themes in my `custom.css` stylesheet;
-2. rewrite the CSS to use the variables by default instead of hardcoded colours; (e.g., the background of the website is now `var(--bg)`, which flips for the two themes.)
-3. add a theme-switcher button to the nav portion of the header;
-4. add a short JS file `theme_switcher.js` that listens for clicks on that button; and
-5. add a short JS snippet in the `<head>` of the `base.html.twig` template that checks the local storage and the system preferences to determine what theme the user wants (this was done in the `theme_switcher.js` file but that was too late into the page-loading process and pages would flicker when applying the dark theme).
+`themes/myquark/templates/partials/base.html.twig` runs a small inline script at the beginning of `<head>`. It reads the `theme` local-storage key and otherwise uses `prefers-color-scheme: dark`, then sets `document.documentElement.dataset.theme` before styles render. Keeping this code early prevents a light-theme flash.
 
-When we click the button, the JS code in `theme_switcher.js` runs, flips the `data-theme` variable, and saves it to the local storage.
-When the value of `data-theme` flips, the variables that apply from the CSS swap and the theme changes.
+The same base template adds desktop and mobile toggle buttons. `themes/myquark/js/theme_switcher.js` updates `data-theme`, icons, and local storage when either button is used. `themes/myquark/css/custom.css` defines the light/dark variables and consumes them throughout the site.
 
-# Theme-specific content
+Theme-specific content can use `.light-theme-only` and `.dark-theme-only`; CSS hides the class that does not match the current `data-theme`.
 
-To create theme-specific content, use the CSS classes `.light-theme-only` and `.dark-theme-only`.
-In my file `custom.css`, these classes set `display: none` on the objects they're applied to.
+During migration, preserve the inline-before-CSS ordering, storage key, both toggle IDs, system-preference fallback, and CSS variable names. Test first visit, saved preferences, both buttons, keyboard/accessible names, and pages with feature-specific styles.
